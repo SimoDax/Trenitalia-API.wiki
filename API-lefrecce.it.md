@@ -43,4 +43,20 @@ Array di oggetti con i seguenti campi:
     )
     
 
+## Autocompletamento stazione
+
+Questa query restituisce le prime cinque stazioni che iniziano con le lettere passate come parametro
+
+**GET:** https://www.lefrecce.it/msite/api/users/geolocations/locations?name=[INIZIALE]
+
+    [INIZIALE]: stringa con i caratteri iniziali della stazione
+
+### Risposta
+
+Array di oggetti con i seguenti campi:
+
+    name: stringa contenente il nome completo della stazione. E' quello che va usato per lanciare la query sovrastante
+    id: l'id stazione (inutile al momento)
+    geographicCoordinates: è stato aggiunto di recente, in teoria dovrebbe contenere le coordinate, in realtà è sempre null. (?)
+
 **Work in progress..**
