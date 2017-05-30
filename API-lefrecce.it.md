@@ -4,7 +4,7 @@ Qualche dato sulle api usate dal sito mobile di Trenitalia per cercare i viaggi.
 ## Ricerca soluzioni di viaggio
 L'url per cercare soluzioni di viaggio è:
 
-**GET:** https://www.lefrecce.it/msite/api/solutions?origin=[STAZIONEPARTENZA]&destination=[STAZIONEARRIVO]&arflag=[AR]&adate=[DATA]&atime=[ORA]&adultno=[ADULTI]&childno=[BAMBINI]&direction=[DIREZIONE]&frecce=[FRECCE]&onlyRegional=[REGIONALI]&rdate=[DATARITORNO]&rtime=[ORARITORNO]&codeList=[CODICE CARTAFRECCIA]
+**GET:** https://www.lefrecce.it/msite/api/solutions?origin=[STAZIONEPARTENZA]&destination=[STAZIONEARRIVO]&arflag=[AR]&adate=[DATA]&atime=[ORA]&adultno=[ADULTI]&childno=[BAMBINI]&direction=[DIREZIONE]&frecce=[FRECCE]&onlyRegional=[REGIONALI]&rdate=[DATARITORNO]&rtime=[ORARITORNO]&codeList=[CODICE_CARTAFRECCIA]
 
 I formati dei parametri sono i seguenti:
 
@@ -17,7 +17,7 @@ I formati dei parametri sono i seguenti:
     [DIRECTION]: Può valere solo 'A' se [AR] è 'A', altrimenti vale 'A' oppure 'R' a seconda se si stanno cercando le soluzioni di andata o di ritorno in un viaggio a/r
     [FRECCE]/[REGIONALI]: Booleani, 'true' per cercare solo soluzioni con alta velocità / treni regionali, 'false' altrimenti. Settarli entrambe a true non ha effetto. (Sì, ci ho provato :P)
     [DATARITORNO]/[ORARITORNO]: Questi campi sono omessi se [AR] è 'A', altrimenti sono il duale di [DATA] e [ORA] per il viaggio di ritorno
-    [CODICE CARTAFRECCIA]: Campo opzionale. Se fornito verranno mostrati i prezzi al netto di eventuali promozioni attive per quella specifica cartafreccia. Il codice deve essere valido.
+    [CODICE_CARTAFRECCIA]: Campo opzionale. Se fornito verranno mostrati i prezzi al netto di eventuali promozioni attive per quella specifica cartafreccia. Il codice deve essere valido.
 
 Query d'esempio: https://www.lefrecce.it/msite/api/solutions?origin=MILANO%20CENTRALE&destination=ROMA%20TERMINI&arflag=A&adate=28/05/2017&atime=17&adultno=1&childno=0&direction=A&frecce=false&onlyRegional=false
 
