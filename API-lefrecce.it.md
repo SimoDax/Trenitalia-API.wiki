@@ -23,7 +23,7 @@ Query d'esempio: https://www.lefrecce.it/msite/api/solutions?origin=MILANO%20CEN
 
 ### Risposta
 
-Array di oggetti con i seguenti campi:
+Array di max. 5 oggetti con i seguenti campi:
 
     idsolution: identificatore univoco della soluzione di viaggio
     origin: stazione di partenza
@@ -54,10 +54,46 @@ Questa query restituisce le prime cinque stazioni che iniziano con le lettere pa
 
 ### Risposta
 
-Array di oggetti con i seguenti campi:
+Array di max. 5 oggetti con i seguenti campi:
 
     name: stringa contenente il nome completo della stazione. E' quello che va usato per lanciare la query sovrastante
     id: l'id stazione (inutile al momento)
     geographicCoordinates: è stato aggiunto di recente, in teoria dovrebbe contenere le coordinate, in realtà è sempre null. (?)
+
+
+## Dettagli soluzione
+
+Con questa chiamata si ottengono i dettagli su treni che compongono una soluzione.
+**ATTENZIONE:** Funziona solo se la richiesta viene effetuata da un client che abbia già aperto una sessione con il sito, ad esempio facendo una ricerca soluzioni. Non può pertanto essere usata come prima richiesta verso il server.
+
+**GET:** https://www.lefrecce.it/msite/api/solutions/[IDSOLUTION]/details
+
+    [IDSOLUTION]: L'ID soluzione restituito dalla ricerca soluzioni
+
+### Risposta
+
+Array di oggetti - tanti quanti i treni della soluzione - con i seguenti campi:
+
+    idsolution: l'id soluzione cercato
+    direction: 'A' oppure 'R'. Probabilmente l'idsolution viene generato anche tenendo conto del viaggio di andata/ritorno
+    trainidentifier: stringa con codice e tipolgia del treno
+    trainacronym: stringa con tipologia del treno abbreviata (ex: FR per FRECCIAROSSA)
+    departuretime: ora di partenza, formato timestamp unix in millisecondi
+    arrivaltime: ora di arrivo, formato come sopra
+    departurestation: stazione di partenza singolo treno
+    arrivalstation: stazione di arrivo singolo treno
+    duration: durata viaggio su singolo treno
+    stoplist: array di oggetti rappresentanti le fermate effettuate tra departurestation e arrivalstation
+    (
+        stationname: stringa con il nome stazione
+        arrivaltime: orario di arrivo previsto, in formato ISO date (Fare tutto o in timestamp o in iso era difficile..) Null se è il primo oggetto in stoplist
+        departuretime: orario di ripartenza previsto, formato come sopra. Null se è l'ultimo oggetto in stoplist
+    )
+    servicelist: array di oggetti rappresentanti i servizi disponibili a bordo treno (classe, ristorante, bici al seguito ecc)
+    (
+        servicedesc: stringa con la descrizione del servizio
+        imagedata: icona del servizio codificata in base64
+        imagetype: formato immagine rappresentato da imagedata
+    )
 
 **Work in progress..**
