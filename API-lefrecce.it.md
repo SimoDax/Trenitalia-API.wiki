@@ -105,4 +105,34 @@ Restituisce gli stessi dati di /details, omettendo stoplist e servicelist dalla 
 
     [IDSOLUTION]: L'ID soluzione restituito dalla ricerca soluzioni
 
+## Login area personale
+
+Richiesta per loggarsi nel sito. Le richieste successive a questa verranno effettuate da utente loggato.
+
+**POST:** https://www.lefrecce.it/msite/api/users/login
+
+**POST data:**
+
+    Content-Type: application/x-www-form-urlencoded
+    parameters:
+    (
+        j_username: [USERNAME]
+        j_password: [PASSWORD]
+    )
+
+### Risposta
+
+Nessun dato, la risposta semplicemente setta i cookie per tenere attiva la sessione loggata.
+Se le credenziali sono errate il server reindirizza, attraverso un errore 302 (moved temporarily) all'url https://www.lefrecce.it/msite/authenticationExpired, che a sua volta ritorna un errore 401 (unauthorized)
+
+## Logout
+
+Per sloggarsi basta un post senza alcun parametro al seguente indirizzo.
+
+**POST:** https://www.lefrecce.it/msite/ibm_security_logout
+
+**POST data:**
+
+    Content-Type: application/x-www-form-urlencoded
+
 # Work in progress..
