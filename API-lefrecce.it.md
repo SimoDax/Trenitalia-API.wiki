@@ -96,4 +96,13 @@ Array di oggetti - tanti quanti i treni della soluzione - con i seguenti campi:
         imagetype: formato immagine rappresentato da imagedata
     )
 
+## Dettagli soluzione #2
+
+Restituisce gli stessi dati di /details, omettendo stoplist e servicelist dalla risposta. Utile per risparmiare traffico dati se tali oggetti sono inutili.
+**ATTENZIONE:** Funziona solo se la richiesta viene effetuata da un client che abbia già aperto una sessione con il sito, ad esempio facendo una ricerca soluzioni. Non può pertanto essere usata come prima richiesta verso il server.
+
+**GET:** https://www.lefrecce.it/msite/api/solutions/[IDSOLUTION]/info
+
+    [IDSOLUTION]: L'ID soluzione restituito dalla ricerca soluzioni
+
 # Work in progress..
