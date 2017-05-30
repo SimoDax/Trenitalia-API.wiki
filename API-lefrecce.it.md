@@ -96,4 +96,4 @@ Array di oggetti - tanti quanti i treni della soluzione - con i seguenti campi:
         imagetype: formato immagine rappresentato da imagedata
     )
 
-**Work in progress..**
+# Work in progress..
