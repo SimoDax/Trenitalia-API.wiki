@@ -107,7 +107,7 @@ Restituisce gli stessi dati di /details, omettendo stoplist e servicelist dalla 
 
 ## Login area personale
 
-Richiesta per loggarsi nel sito. Le richieste successive a questa verranno effettuate da utente loggato.
+Richiesta per loggarsi nel sito. Le richieste successive a questa verranno effettuate come utente loggato.
 
 **POST:** https://www.lefrecce.it/msite/api/users/login
 
@@ -134,5 +134,20 @@ Per sloggarsi basta un post senza alcun parametro al seguente indirizzo.
 **POST data:**
 
     Content-Type: application/x-www-form-urlencoded
+
+## Dettagli account
+
+Restituisce i dettagli associati all'account con cui si è loggati. Occorre prima effettuare la chiamata di login.
+
+**GET:** https://www.lefrecce.it/msite/api/users/profile
+
+### Risposta
+
+Oggetto con i seguenti campi:
+
+    
+    
+    
+    
 
 # Work in progress..
