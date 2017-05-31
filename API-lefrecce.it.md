@@ -145,9 +145,13 @@ Restituisce i dettagli associati all'account con cui si è loggati. Occorre prim
 
 Oggetto con i seguenti campi:
 
-    
-    
-    
-    
+    name: nome utente
+    surname: cognome utente
+    email: email utente
+    cfcode: codice personale cartafreccia
+    cftype: tipo di circuito utilizzato dalla cartafreccia (ex. Cartasi)
+    points: saldo punti cartafreccia
+    mobile: numero di telefono utente
+    birthdate: data di nascita in formato dd/mm/yyyy
 
 # Work in progress..
