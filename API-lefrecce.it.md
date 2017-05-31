@@ -123,7 +123,7 @@ Richiesta per loggarsi nel sito. Le richieste successive a questa verranno effet
 ### Risposta
 
 Nessun dato, la risposta semplicemente setta i cookie per tenere attiva la sessione loggata.
-Se le credenziali sono errate il server reindirizza, attraverso un errore 302 (moved temporarily) all'url https://www.lefrecce.it/msite/authenticationExpired, che a sua volta ritorna un errore 401 (unauthorized)
+Se le credenziali sono errate il server reindirizza, attraverso un redirect 302 (moved temporarily) all'url https://www.lefrecce.it/msite/authenticationExpired, che a sua volta ritorna un errore 401 (unauthorized)
 
 ## Logout
 
