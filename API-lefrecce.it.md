@@ -32,7 +32,7 @@ Array di max. 5 oggetti con i seguenti campi:
     departuretime: ora di partenza, formato timestamp unix in millisecondi
     arrivaltime: ora di arrivo, formato come sopra
     minprice: prezzo più economico disponibile per la soluzione. Vale 0 se la soluzione non è acquistabile
-        NOTA: minprice è un float, nonostante i float non debbano **MAI** essere usati per memorizzare valute. Va pertanto troncato alle prime cifre decimali, perchè dopo di esse c'è una sfilza di cifre non significative generate dalle successive approssimazioni della codifica in binario di valori decimali. (Quando l'ho visto volevo cavarmi gli occhi.)
+              NOTA: minprice è un float, nonostante i float non debbano **MAI** essere usati per memorizzare valute. Va pertanto troncato alle prime cifre decimali, perchè dopo di esse c'è una sfilza di cifre non significative generate dalle successive approssimazioni della codifica in binario di valori decimali. (Quando l'ho visto volevo cavarmi gli occhi.)
     duration: durata viaggio in formato hh:mm
     changesno: numero di cambi previsti
     bookable: booleano, indica se la soluzione è prenotabile. (Abbastanza inutile)
