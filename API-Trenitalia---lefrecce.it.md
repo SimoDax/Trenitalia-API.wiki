@@ -1,5 +1,6 @@
 
 Qualche dato, frutto di studi personali, sulle api usate dal sito mobile di Trenitalia per cercare i viaggi. Tutte le risposte dell'api sono in formato json, i campi di cui non sono riuscito a capire l'utilizzo sono stati omessi.
+Se utilizzi i dati contenuti in questa pagina per sviluppare software per favore includi il link alla repo nei riconoscimenti, in modo che tutti quelli interessati possano usufruire di queste informazioni.
 
 ## Ricerca soluzioni di viaggio
 L'url per cercare soluzioni di viaggio è:
