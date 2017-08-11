@@ -164,25 +164,25 @@ Restituisce i viaggi acquistati in un determinato lasso di tempo dal profilo con
 
 **GET:** https://www.lefrecce.it/msite/api/users/purchases?finalized=true&datefrom=[DATAINIZIO]&dateto=[DATAFINE]&searchbydeparture=[SEARCH]
 
-   [DATAINIZIO]/[DATAFINE]: la data iniziale/finale del lasso di tempo in formato dd/mm/yyyy
-   [SEARCH]: booleano, se omesso vale true di default. Se true cerca i biglietti in base alla data del viaggio, se false cerca in base alla data di acquisto
+    [DATAINIZIO]/[DATAFINE]: la data iniziale/finale del lasso di tempo in formato dd/mm/yyyy
+    [SEARCH]: booleano, se omesso vale true di default. Se true cerca i biglietti in base alla data del viaggio, se false cerca in base alla data di acquisto
 
 ### Risposta
 
 Array di oggetti con i seguenti campi:
 
-   idsales: stringa con l'id del biglietto (NON è l'id soluzione)
-   traveldescription: stringa formattata come: "<stazione partenza> (<orario>) - <stazione arrivo> (<orario>)
-   purchasedate: data e ora di acquisto in formato ISO date
-   departureDatetime: data e ora di partenza del primo treno del viaggio in formato ISO date
-   departuredate: come sopra, ma senza l'ora (?)
-   arrivalDatetime: data e ora di arrivo dell'ultimo treno del viaggio in formato ISO date
-   type: stringa con il tipo di acquisto (biglietto/abbonamento/...)
-   status: stringa con lo stato del biglietto. Di solito vale "acquistato", probabilmente per distinguere i viaggi prenotati da quelli già pagati
-   channel: il mezzo con cui si è comprato il biglietto, ad esempio "Internet B2C" se comprato attraverso trenitalia.com desktop, "Mobile" se comprato attraverso il sito mobile ecc.
-   showmore: booleano, indica se sono disponibili i dettagli dell'acquisto (vedi sotto)
-   pnr: il pnr del biglietto, se esiste
-   tsid: acronimo di travel sale id, è necessario per alcune chiamate (vedi sotto). Spesso vale 1
+    idsales: stringa con l'id del biglietto (NON è l'id soluzione)
+    traveldescription: stringa formattata come: "<stazione partenza> (<orario>) - <stazione arrivo> (<orario>)
+    purchasedate: data e ora di acquisto in formato ISO date
+    departureDatetime: data e ora di partenza del primo treno del viaggio in formato ISO date
+    departuredate: come sopra, ma senza l'ora (?)
+    arrivalDatetime: data e ora di arrivo dell'ultimo treno del viaggio in formato ISO date
+    type: stringa con il tipo di acquisto (biglietto/abbonamento/...)
+    status: stringa con lo stato del biglietto. Di solito vale "acquistato", probabilmente per distinguere i viaggi prenotati da quelli già pagati
+    channel: il mezzo con cui si è comprato il biglietto, ad esempio "Internet B2C" se comprato attraverso trenitalia.com desktop, "Mobile" se comprato attraverso il sito mobile ecc.
+    showmore: booleano, indica se sono disponibili i dettagli dell'acquisto (vedi sotto)
+    pnr: il pnr del biglietto, se esiste
+    tsid: acronimo di travel sale id, è necessario per alcune chiamate (vedi sotto). Spesso vale 1
 
 
 
