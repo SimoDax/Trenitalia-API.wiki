@@ -175,7 +175,7 @@ Array di oggetti con i seguenti campi:
     traveldescription: stringa formattata come: "<stazione partenza> (<orario>) - <stazione arrivo> (<orario>)
     purchasedate: data e ora di acquisto in formato ISO date
     departureDatetime: data e ora di partenza del primo treno del viaggio in formato ISO date
-    departuredate: come sopra, ma senza l'ora (?)
+    departuredate: come sopra, ma senza l'ora (se l'acquisto è un abbonamento solo questo campo dei due ha valore)
     arrivalDatetime: data e ora di arrivo dell'ultimo treno del viaggio in formato ISO date
     type: stringa con il tipo di acquisto (biglietto/abbonamento/...)
     status: stringa con lo stato dell'acquisto. Di solito vale "acquistato", probabilmente per distinguere i viaggi prenotati da quelli già pagati
