@@ -50,7 +50,7 @@ Array di max. 5 oggetti con i seguenti campi:
 
 Questa query restituisce le prime cinque stazioni che iniziano con le lettere passate come parametro
 
-**GET:** https://www.lefrecce.it/msite/api/users/geolocations/locations?name=[INIZIALE]
+**GET:** https://www.lefrecce.it/msite/api/geolocations/locations?name=[INIZIALE]
 
     [INIZIALE]: stringa con i caratteri iniziali della stazione
 
