@@ -188,4 +188,18 @@ Array di oggetti con i seguenti campi:
 
 ## Dettaglio acquisto
 
+Restituisce i dettagli di un singolo acquisto, se questo ha "showmore" settato a true nell'elenco acquisti. In caso contrario restituisce un errore
+
+**GET:** https://www.lefrecce.it/msite/api/users/sales/[IDSALES]
+
+    [IDSALES]: l'idsales restituito dall'elenco acquisti
+
+### Risposta
+
+Oggetto con i seguenti campi:
+
+    idsales: stringa con l'idsales dell'acquisto
+    pdfallowed: booleano, indica se è possibile scaricare il biglietto in pdf (vedi sotto)
+    
+
 # Work in progress..
