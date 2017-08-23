@@ -182,7 +182,7 @@ Array di oggetti con i seguenti campi:
     channel: il mezzo con cui si è comprato il biglietto, ad esempio "Internet B2C" se comprato attraverso trenitalia.com desktop, "Mobile" se comprato attraverso il sito mobile ecc.
     showmore: booleano, indica se sono disponibili i dettagli dell'acquisto (vedi sotto)
     pnr: il pnr dell'acquisto, se esiste
-    tsid: acronimo di travel sale id, è necessario per alcune chiamate (vedi sotto). Spesso vale 1
+    tsid: acronimo di travel sale id, è necessario per il download del biglietto (vedi sotto). Spesso vale 1
 
 
 
@@ -200,6 +200,55 @@ Oggetto con i seguenti campi:
 
     idsales: stringa con l'idsales dell'acquisto
     pdfallowed: booleano, indica se è possibile scaricare il biglietto in pdf (vedi sotto)
-    
+    totalprice: prezzo totale dell'acquisto
+    email: email dell'account che ha eseguito l'acquisto
+    odlist: array di oggetti contenenti i vari viaggi associati all'acquisto(tipicamente ha lunghezza 1 per viaggi normali e 2 per a/r
+    (
+        origin: stringa con la stazione di partenza
+        destination: stringa con la stazione d'arrivo
+        deptime: stringa con data e ora di partenza in formato ISO date
+        arrtime: come sopra, orario d'arrivo invece di partenza
+        adultno: numero di adulti tra i passeggeri
+        childno: numero di bambini tra i passeggeri
+        direction: 'A' se un viaggio di andata, 'R' altrimenti
+        price: prezzo del singolo viaggio
+        tsid: travel sale id del singolo viaggio, serve per il download del biglietto (vedi sotto)
+        availoperations: oggetto che indica le operazioni effettuabili sul biglietto (cambio, rimborso..). Ogni campo vale true o false, non sto a elencarli dato che i loro nomi si spiegano da sè :)
+        leglist: array di oggetti contenenti i dati sui singoli treni che compongono il viaggio
+        (
+            traveldata: oggetto con i seguenti campi:
+                origin: stazione di partenza del treno
+                destination: stazione di arrivo del treno
+                departuretime: orario di partenza in formato unix timestamp in millisecondi
+                arrivaltime: orario di arrivo, formato come sopra
+                trainidentifier: codice del treno
+            legprice: costo del pezzo di tratta percorsa su questo treno
+            pnr: pnr del biglietto per questo treno
+            passengerlist: array di oggetti contenenti i dati dei passeggeri di questo treno
+            (
+                cfcode: codice cartafreccia del passeggero
+                name: nome
+                surname: cognome
+                service: classe di servizio
+                offer: tipo di offerta usata per calcolare il prezzo (ordinaria, cartafreccia young/senior, convenzioni per studenti...
+                price: prezzo della tratta sul singolo treno per singola persona (eh, array annidati...)
+                points: punti cartafreccia garantiti da questa tratta
+            )
+        )
+    )
+
+
+
+## Download del biglietto in pdf
+
+Per scaricare il biglietto è necessario seguire questa procedura: una volta ottenuto l'idsales dall'elenco acquisti effettuare la richiesta di dettaglio. Una volta completata il file pdf sarà disponibile per breve tempo all'url
+
+**GET:** https://www.lefrecce.it/msite/api/users/sales/[IDSALES]/travel?lang=it&tsid=[TSID]
+
+Il TSID identifica il biglietto che volete scaricare tra i vari associati all'acquisto. Se è un acquisto semplice e il biglietto è unico TSID vale 1. 
+
+Normalmente il sito mobile non fa scaricare i biglietti degli abbonamenti poichè essi hanno sempre il campo showmore settato a false, di conseguenza la richiesta di dettaglio fallisce. Nonostante ciò ho scoperto che il backend prima di dare errore carica comunque all'url qui sopra il pdf, quindi potete benissimo scaricare il biglietto ignorando il campo showmore.
+
+Se lavorate con librerie http a basso livello (tipo quelle per il C++) il nome del file che state scaricando si può estrarre dall'attributo 'Content-Disposition' negli header della risposta
 
 # Work in progress..
