@@ -1,0 +1,1 @@
+This page has moved [here](https://github.com/SimoDax/Trenitalia-API/wiki/API-Trenitalia---lefrecce.it)
