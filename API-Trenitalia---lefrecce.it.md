@@ -161,7 +161,7 @@ Al contrario una soluzione analoga riordinata in regionale->frecciarossa->region
 Se volete quindi sapere il numero effettivo di treni che compongono la soluzione, gestendo anche questi casi particolari, basta sommare la lunghezza di tutti i `segments` nella risposta.
 
 <br/><br/>
-## Dettaglio prezzi- Customized
+## Dettaglio prezzi - Customized
 
 Restituisce una risposta analoga a [/standardoffers](#dettaglio-prezzi---standard), con tutte le possibili offerte acquistabili.
 
