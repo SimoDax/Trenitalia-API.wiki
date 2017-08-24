@@ -141,7 +141,8 @@ Oggetto con i seguenti campi:
         servicelist: array di oggetti, tanti quante le classi di servizio della soluzione
         (
             name: tipo di classe (1°, 2°, business, excetuive...)
-            offerlist: lista delle offerte/convenzioni con le quali viene calcolato il prezzo per la specifica classe. In /standardoffers è sempre lunga 1
+            subservicelist: se la classe ha delle sottoclassi questo elenco viene popolato con un array analogo a servicelist e offerlist viene spostata qui, dover fornisce i prezzi per ogni sottoclasse
+            offerlist: lista delle offerte/convenzioni con le quali viene calcolato il prezzo per la specifica classe. In /standardoffers è spesso lunga 1
             (
                 name: nome dell'offerta (ordinaria, flex, convenzioni studenti, ...)
                 available: numero di posti ancora disponibili per questa offerta. Se il biglietto non assegna uno specifico posto a sedere il campo vale 32767 (valore positivo massimo memorizzabile in un signed int a 16 bit)
