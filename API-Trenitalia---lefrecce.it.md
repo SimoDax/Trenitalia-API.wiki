@@ -107,6 +107,55 @@ Restituisce gli stessi dati di /details, omettendo stoplist e servicelist dalla 
 
     [IDSOLUTION]: L'ID soluzione restituito dalla ricerca soluzioni
 
+## Dettaglio prezzi - Standard
+
+Restituisce le opzioni d'acquisto standard della soluzione. Per l'elenco completo delle opzioni usare custom (non ancora documentata)
+
+**GET:** https://www.lefrecce.it/msite/api/solutions/[IDSOLUTION]/standardoffers
+
+    [IDSOLUTION]: L'ID soluzione restituito dalla ricerca soluzioni
+
+### Risposta
+
+Oggetto con i seguenti campi:
+
+    idsolution: l'id della soluzione
+    leglist: array di oggetti contenenti i dati sui singoli treni/gruppi di treni (vedi nota sotto questa sezione) che compongono il viaggio
+    (
+        departurestation: stazione di partenza del treno
+        arrivalstation: stazione di arrivo del treno
+        departuretime: orario di partenza in formato ISO date
+        arrivaltime: orario di arrivo, formato come sopra
+        segments: array di oggetti, vedi nota sotto questa sezione
+        (
+            departurestation: stazione di partenza del treno
+            arrivalstation: stazione di arrivo del treno
+            departuretime: orario di partenza in formato ISO date
+            arrivaltime: orario di arrivo, formato come sopra
+            trainidentifier: stringa con codice e tipolgia del treno
+            trainacronym: stringa con tipologia del treno abbreviata (ex: FR per FRECCIAROSSA)
+        )
+        servicelist: array di oggetti, tanti quante le classi di servizio della soluzione
+        (
+            name: tipo di classe (1°, 2°, business, excetuive...)
+            offerlist: lista delle offerte/convenzioni con le quali viene calcolato il prezzo per la specifica classe. In /standardoffers è sempre lunga 1
+            (
+                name: nome dell'offerta (ordinaria, flex, convenzioni studenti, ...)
+                available: numero di posti ancora disponibili per questa offerta. Se il biglietto non assegna uno specifico posto a sedere il campo vale 32767 (valore positivo massimo memorizzabile in un signed int a 16 bit)
+                message: stringa che descrive le condizioni dell'offerta
+                price: prezzo dell'offerta per la specifica classe
+                points: punti ottenuti dall'acquisto
+                saleable: booleano, indica se l'offerta è ancora vendibile
+            )
+        )
+    )
+
+
+**Nota**: treni **consecutivi** con le stesse classi di servizio vengono raggruppati nello stesso oggetto `leglist`, più specificamente vengono immagazzinati come oggetti nell'array `segments`. Ad esempio una soluzione composta da un regionale, un regionale veloce ed un frecciarossa, con i due regionali aventi le stesse classi acquistabili, avrà `leglist` lunga 2 e i due treni regionali vengono descritti da un unico oggetto, `leglist[0]` che avrà `segments` lungo 2, mettendo così in comune l'array 'servicelist'. 
+Al contrario una soluzione analoga riordinata in regionale->frecciarossa->regionale veloce avrà 3 oggetti in `leglist`, ciascuno rappresentante un treno a tutti gli effetti e con `segments` lungo 1. Ciò rispecchia la procedura d'acquisto, dove se si verifica una situazione come nel caso 1 il sito non lascia scegliere le classi per i due regionali indipendentemente l'uno dall'altro.
+
+Se volete quindi sapere il numero effettivo di treni che compongono la soluzione, gestendo anche questi casi particolari, basta sommare la lunghezza di tutti i `segments` nella risposta.
+
 ## Login area personale
 
 Richiesta per loggarsi nel sito. Le richieste successive a questa verranno effettuate come utente loggato.
@@ -169,7 +218,7 @@ Restituisce i viaggi acquistati in un determinato lasso di tempo dal profilo con
 
 ### Risposta
 
-Array di oggetti con i seguenti campi:
+Array di oggetti, tanti quanti i viaggi trovati dell'intervallo specificato, con i seguenti campi:
 
     idsales: stringa con l'id dell'acquisto (NON è l'id soluzione)
     traveldescription: stringa formattata come: "<stazione partenza> (<orario>) - <stazione arrivo> (<orario>)
@@ -214,7 +263,7 @@ Oggetto con i seguenti campi:
         price: prezzo del singolo viaggio
         tsid: travel sale id del singolo viaggio, serve per il download del biglietto (vedi sotto)
         availoperations: oggetto che indica le operazioni effettuabili sul biglietto (cambio, rimborso..). Ogni campo vale true o false, non sto a elencarli dato che i loro nomi si spiegano da sè :)
-        leglist: array di oggetti contenenti i dati sui singoli treni che compongono il viaggio
+        leglist: array di oggetti contenenti i dati sui singoli treni che compongono il viaggio.
         (
             traveldata: oggetto con i seguenti campi:
                 origin: stazione di partenza del treno
@@ -237,7 +286,7 @@ Oggetto con i seguenti campi:
         )
     )
 
-
+**Nota**: treni **consecutivi** con le stesse classi di servizio vengono raggruppati nello stesso oggetto `leglist`. Ad esempio una soluzione composta da un regionale, un regionale veloce ed un frecciarossa, con i due regionali aventi le stesse classi acquistabili, avrà `leglist` lunga 2 e i due treni regionali vengono descritti da un unico oggetto, mentre una soluzione analoga riordinata in regionale->frecciarossa->regionale veloce avrà 3 oggetti, ciascuno con un treno, in `leglist`. Ciò rispecchia la procedura d'acquisto, dove se si verifica una situazione come nel caso 1 il sito non lascia scegliere le classi per i due regionali indipendentemente l'uno dall'altro.
 
 ## Download del biglietto in pdf
 
@@ -245,7 +294,7 @@ Per scaricare il biglietto è necessario seguire questa procedura: una volta ott
 
 **GET:** https://www.lefrecce.it/msite/api/users/sales/[IDSALES]/travel?lang=it&tsid=[TSID]
 
-Il TSID identifica il biglietto che volete scaricare tra i vari associati all'acquisto. Se è un acquisto semplice e il biglietto è unico TSID vale 1. 
+Il `TSID` identifica il biglietto che volete scaricare tra i vari associati all'acquisto. Se è un acquisto semplice e il biglietto è unico `TSID` vale 1. 
 
 Normalmente il sito mobile non fa scaricare i biglietti degli abbonamenti poichè essi hanno sempre il campo showmore settato a false, di conseguenza la richiesta di dettaglio fallisce. Nonostante ciò ho scoperto che il backend prima di dare errore carica comunque all'url qui sopra il pdf, quindi potete benissimo scaricare il biglietto ignorando il campo showmore. (Conme abbia fatto io a capirlo ma non chi ha lavorato al sito ufficiale rimane un mistero)
 
