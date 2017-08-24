@@ -161,15 +161,15 @@ Al contrario una soluzione analoga riordinata in regionale->frecciarossa->region
 Se volete quindi sapere il numero effettivo di treni che compongono la soluzione, gestendo anche questi casi particolari, basta sommare la lunghezza di tutti i `segments` nella risposta.
 
 <br/><br/>
-## Dettagli soluzione - Customized
+## Dettaglio prezzi- Customized
 
-Restituisce una risposta analoga a [/standard](#dettaglio-prezzi---standard), con tutte le possibili offerte acquistabili.
+Restituisce una risposta analoga a [/standardoffers](#dettaglio-prezzi---standard), con tutte le possibili offerte acquistabili.
 
 **GET:** https://www.lefrecce.it/msite/api/solutions/[IDSOLUTION]/customizedoffers
 
 ### Risposta
 
-Come [/standard](#dettaglio-prezzi---standard), senza però il campo `saleable` in `offerlist` e senza `subservicelist`, i sottoservizi sono elencati alla pari dei servizi principali.
+Come [/standardoffers](#dettaglio-prezzi---standard), senza però il campo `saleable` in `offerlist` e senza `subservicelist`, i sottoservizi sono elencati alla pari dei servizi principali.
 
 <br/><br/>
 ## Login area personale
