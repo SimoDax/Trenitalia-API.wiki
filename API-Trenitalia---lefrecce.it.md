@@ -45,7 +45,7 @@ Array di max. 5 oggetti con i seguenti campi:
         traintype: tipologia del treno ancora più abbreviata, spesso è la lettera iniziale di trainacronym
     )
     
-
+<br/><br/>
 ## Autocompletamento stazione
 
 Questa query restituisce le prime cinque stazioni che iniziano con le lettere passate come parametro
@@ -62,7 +62,7 @@ Array di max. 5 oggetti con i seguenti campi:
     id: l'id stazione (inutile al momento)
     geographicCoordinates: è stato aggiunto di recente, in teoria dovrebbe contenere le coordinate, in realtà è sempre null. (?)
 
-
+<br/><br/>
 ## Dettagli soluzione
 
 Con questa chiamata si ottengono i dettagli su treni che compongono una soluzione.
@@ -98,6 +98,7 @@ Array di oggetti - tanti quanti i treni della soluzione - con i seguenti campi:
         imagetype: formato immagine rappresentato da imagedata
     )
 
+<br/><br/>
 ## Dettagli soluzione #2
 
 Restituisce gli stessi dati di /details, omettendo stoplist e servicelist dalla risposta. Utile per risparmiare traffico dati se tali oggetti sono inutili.
@@ -107,6 +108,7 @@ Restituisce gli stessi dati di /details, omettendo stoplist e servicelist dalla 
 
     [IDSOLUTION]: L'ID soluzione restituito dalla ricerca soluzioni
 
+<br/><br/>
 ## Dettaglio prezzi - Standard
 
 Restituisce le opzioni d'acquisto standard della soluzione. Per l'elenco completo delle opzioni usare custom (non ancora documentata)
@@ -156,6 +158,7 @@ Al contrario una soluzione analoga riordinata in regionale->frecciarossa->region
 
 Se volete quindi sapere il numero effettivo di treni che compongono la soluzione, gestendo anche questi casi particolari, basta sommare la lunghezza di tutti i `segments` nella risposta.
 
+<br/><br/>
 ## Login area personale
 
 Richiesta per loggarsi nel sito. Le richieste successive a questa verranno effettuate come utente loggato.
@@ -176,6 +179,7 @@ Richiesta per loggarsi nel sito. Le richieste successive a questa verranno effet
 Nessun dato, la risposta semplicemente setta i cookie per tenere attiva la sessione loggata.
 Se le credenziali sono errate il server reindirizza, attraverso un redirect 302 (moved temporarily) all'url https://www.lefrecce.it/msite/authenticationExpired, che a sua volta ritorna un errore 401 (unauthorized)
 
+<br/><br/>
 ## Logout
 
 Per sloggarsi basta un post senza alcun parametro al seguente indirizzo.
@@ -186,6 +190,7 @@ Per sloggarsi basta un post senza alcun parametro al seguente indirizzo.
 
     Content-Type: application/x-www-form-urlencoded
 
+<br/><br/>
 ## Dettagli account
 
 Restituisce i dettagli associati all'account con cui si è loggati. Occorre prima effettuare la chiamata di login.
@@ -205,8 +210,7 @@ Oggetto con i seguenti campi:
     mobile: numero di telefono utente
     birthdate: data di nascita in formato dd/mm/yyyy
 
-
-
+<br/><br/>
 ## Elenco acquisti
 
 Restituisce i viaggi acquistati in un determinato lasso di tempo dal profilo con cui si è loggati. Occorre prima effettuare la chiamata di login.
@@ -234,7 +238,7 @@ Array di oggetti, tanti quanti i viaggi trovati dell'intervallo specificato, con
     tsid: acronimo di travel sale id, è necessario per il download del biglietto (vedi sotto). Spesso vale 1
 
 
-
+<br/><br/>
 ## Dettaglio acquisto
 
 Restituisce i dettagli di un singolo acquisto, se questo ha "showmore" settato a true nell'elenco acquisti. In caso contrario restituisce un errore
@@ -288,6 +292,7 @@ Oggetto con i seguenti campi:
 
 **Nota**: treni **consecutivi** con le stesse classi di servizio vengono raggruppati nello stesso oggetto `leglist`. Ad esempio una soluzione composta da un regionale, un regionale veloce ed un frecciarossa, con i due regionali aventi le stesse classi acquistabili, avrà `leglist` lunga 2 e i due treni regionali vengono descritti da un unico oggetto, mentre una soluzione analoga riordinata in regionale->frecciarossa->regionale veloce avrà 3 oggetti, ciascuno con un treno, in `leglist`. Ciò rispecchia la procedura d'acquisto, dove se si verifica una situazione come nel caso 1 il sito non lascia scegliere le classi per i due regionali indipendentemente l'uno dall'altro.
 
+<br/><br/>
 ## Download del biglietto in pdf
 
 Per scaricare il biglietto è necessario seguire questa procedura: una volta ottenuto l'idsales dall'elenco acquisti effettuare la richiesta di dettaglio. Una volta completata il file pdf sarà disponibile per breve tempo all'url
