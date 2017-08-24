@@ -318,4 +318,3 @@ Normalmente il sito mobile non fa scaricare i biglietti degli abbonamenti poich√
 
 Se lavorate con librerie http a basso livello (tipo quelle per il C++) il nome del file che state scaricando si pu√≤ estrarre dall'attributo 'Content-Disposition' negli header della risposta
 
-# Work in progress..
