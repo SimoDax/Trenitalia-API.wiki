@@ -112,7 +112,7 @@ Restituisce gli stessi dati di [/details](#dettagli-soluzione), omettendo stopli
 <br/><br/>
 ## Dettaglio prezzi - Standard
 
-Restituisce le opzioni d'acquisto standard della soluzione. Per l'elenco completo delle opzioni usare custom (non ancora documentata)
+Restituisce le opzioni d'acquisto standard della soluzione. Per l'elenco completo delle opzioni usare [/customizedoffers](#dettaglio-prezzi---customized)
 
 **GET:** https://www.lefrecce.it/msite/api/solutions/[IDSOLUTION]/standardoffers
 
@@ -159,6 +159,17 @@ Oggetto con i seguenti campi:
 Al contrario una soluzione analoga riordinata in regionale->frecciarossa->regionale veloce avrà 3 oggetti in `leglist`, ciascuno rappresentante un treno a tutti gli effetti e con `segments` lungo 1. Ciò rispecchia la procedura d'acquisto, dove se si verifica una situazione come nel caso 1 il sito non lascia scegliere le classi per i due regionali indipendentemente l'uno dall'altro.
 
 Se volete quindi sapere il numero effettivo di treni che compongono la soluzione, gestendo anche questi casi particolari, basta sommare la lunghezza di tutti i `segments` nella risposta.
+
+<br/><br/>
+## Dettagli soluzione - Customized
+
+Restituisce una risposta analoga a [/standard](#dettaglio-prezzi---standard), con tutte le possibili offerte acquistabili.
+
+**GET:** https://www.lefrecce.it/msite/api/solutions/[IDSOLUTION]/customizedoffers
+
+### Risposta
+
+Come [/standard](#dettaglio-prezzi---standard), senza però il campo `saleable` in `offerlist` e senza `subservicelist`, i sottoservizi sono elencati alla pari dei servizi principali.
 
 <br/><br/>
 ## Login area personale
