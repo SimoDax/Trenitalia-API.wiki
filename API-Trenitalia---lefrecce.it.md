@@ -314,7 +314,7 @@ Per scaricare il biglietto è necessario seguire questa procedura: una volta ott
 
 Il `TSID` identifica il biglietto che volete scaricare tra i vari associati all'acquisto. Se è un acquisto semplice e il biglietto è unico `TSID` vale 1. 
 
-Normalmente il sito mobile non fa scaricare i biglietti degli abbonamenti poichè essi hanno sempre il campo showmore settato a false, di conseguenza la richiesta di dettaglio fallisce. Nonostante ciò ho scoperto che il backend prima di dare errore carica comunque all'url qui sopra il pdf, quindi potete benissimo scaricare il biglietto ignorando il campo showmore. (Conme abbia fatto io a capirlo ma non chi ha lavorato al sito ufficiale rimane un mistero)
+Normalmente il sito mobile non fa scaricare i biglietti degli abbonamenti poichè essi hanno sempre il campo showmore settato a false, di conseguenza la richiesta di dettaglio fallisce. Nonostante ciò ho scoperto che il backend prima di dare errore carica comunque all'url qui sopra il pdf, quindi potete benissimo scaricare il biglietto ignorando il campo showmore. (Come abbia fatto io a capirlo ma non chi ha lavorato al sito ufficiale rimane un mistero)
 
 Se lavorate con librerie http a basso livello (tipo quelle per il C++) il nome del file che state scaricando si può estrarre dall'attributo 'Content-Disposition' negli header della risposta
 
