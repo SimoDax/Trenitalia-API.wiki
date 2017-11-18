@@ -3,6 +3,8 @@ Qualche dato, frutto di studi personali, sulle api usate dal sito mobile di Tren
 
 Ho deciso di redarre questa wiki perchè, nonostante l'immensità di app non ufficiali sui treni italiani là fuori, quando [ho dovuto svilupparne una io](https://github.com/SimoDax/RapidoTreno) su internet non c'era uno straccio di indizio su dove partire. Spero così che se qualcuno si troverà in futuro nella mia stessa situazione non rifarà inutilmente lavoro che è stato già fatto da altri e parta direttamente dal contenuto di questa pagina. Se utilizzi i dati contenuti in questa pagina per sviluppare software per favore includi il link alla repo nei riconoscimenti, in modo che tutti quelli interessati possano usufruire di queste informazioni (e se ti va scrivimi una riga a s(punto)dassi(punto)pub(at)gmail(punto)com, così almeno saprò che non è stato lavoro inutile).
 
+Aggiornamento (18/11): ho aggiunti nei file della repo un dump delle stazioni compatibile con il sistema lefrecce completo di coordinate gps. Non posso grarantirne la completezza, in quanto l'ho ricavato prednendo le coordinate da Viaggiatreno, che però ha molti nomi delle stazioni leggermente diversi da quelli che usa lefrecce.it, e unendole a un dump dell'autocompletamento stazione (vedi sotto) attraverso un script Python, un po' di fuzzy logic, e il sottoscritto quando il codice non era molto sicuro del match tra due nomi.
+
 ## Ricerca soluzioni di viaggio
 L'url per cercare soluzioni di viaggio è:
 
@@ -317,4 +319,9 @@ Il `TSID` identifica il biglietto che volete scaricare tra i vari associati all'
 Normalmente il sito mobile non fa scaricare i biglietti degli abbonamenti poichè essi hanno sempre il campo showmore settato a false, di conseguenza la richiesta di dettaglio fallisce. Nonostante ciò ho scoperto che il backend prima di dare errore carica comunque all'url qui sopra il pdf, quindi potete benissimo scaricare il biglietto ignorando il campo showmore. (Come abbia fatto io a capirlo ma non chi ha lavorato al sito ufficiale rimane un mistero)
 
 Se lavorate con librerie http a basso livello (tipo quelle per il C++) il nome del file che state scaricando si può estrarre dall'attributo 'Content-Disposition' negli header della risposta
+
+<br/><br/>
+## Elenco stazioni
+
+Ho aggiunto nei file della repo un dump delle stazioni compatibile con il sistema lefrecce completo di coordinate gps. Non posso grarantirne la completezza, in quanto l'ho ricavato prendendo un dump delle coordinate da Viaggiatreno, che però ha molti nomi delle stazioni leggermente diversi da quelli che usa lefrecce.it (e quindi incompatibili), quindi ho dovuto fare un merge tra l'elenco stazioni di quest'ultimo (che già avevo) e quello di Viaggiatreno. Essendo 4000 stazioni la "conversione" dei nomi l'ha fatta uno script Python con un po' di fuzzy logic per matchare le stringhe simili, se invece non trovava stazioni compatibli le toglieva dall'elenco, tant'è che il file con le coordinate ha un migliaio di stazioni in meno.
 
