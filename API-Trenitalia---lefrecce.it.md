@@ -220,6 +220,7 @@ Oggetto con i seguenti campi:
     surname: cognome utente
     email: email utente
     cfcode: codice personale cartafreccia
+    nextcftype: il prossimo livello di cartafreccia che verrà raggiunto (Argento, Oro o Platino)
     cftype: tipo di circuito utilizzato dalla cartafreccia (ex. Cartasi)
     points: saldo punti cartafreccia
     mobile: numero di telefono utente
