@@ -326,3 +326,5 @@ Se lavorate con librerie http a basso livello (tipo quelle per il C++) il nome d
 
 Ho aggiunto nei file della repo un dump delle stazioni compatibile con il sistema lefrecce completo di coordinate gps. Non posso grarantirne la completezza, in quanto l'ho ricavato prendendo un dump delle coordinate da Viaggiatreno, che però ha molti nomi delle stazioni leggermente diversi da quelli che usa lefrecce.it (e quindi incompatibili), quindi ho dovuto fare un merge tra l'elenco stazioni di quest'ultimo (che già avevo) e quello di Viaggiatreno. Essendo 4000 stazioni la "conversione" dei nomi l'ha fatta uno script Python con un po' di fuzzy logic per matchare le stringhe simili, se invece non trovava stazioni compatibli le toglieva dall'elenco, tant'è che il file con le coordinate ha un migliaio di stazioni in meno.
 
+L'elenco ufficiale senza coordinate è comunque scaricabile qui: http://www.trenitalia.com/cms-file/common/js/themes/trenitalia_2014/001/list_json.js
+
