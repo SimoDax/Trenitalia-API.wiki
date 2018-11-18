@@ -3,7 +3,7 @@ Qualche dato, frutto di studi personali, sulle api usate dal sito mobile di Tren
 
 Ho deciso di redarre questa wiki perchè, nonostante l'immensità di app non ufficiali sui treni italiani là fuori, quando [ho dovuto svilupparne una io](https://github.com/SimoDax/RapidoTreno) su internet non c'era uno straccio di indizio su dove partire. Spero così che se qualcuno si troverà in futuro nella mia stessa situazione non rifarà inutilmente lavoro che è stato già fatto da altri e parta direttamente dal contenuto di questa pagina. Se utilizzi i dati contenuti in questa pagina per sviluppare software per favore includi il link alla repo nei riconoscimenti, in modo che tutti quelli interessati possano usufruire di queste informazioni (e se ti va scrivimi una riga a s(punto)dassi(punto)pub(at)gmail(punto)com, così almeno saprò che non è stato lavoro inutile).
 
-Aggiornamento (18/11): ho aggiunti nei file della repo un dump delle stazioni completo di coordinate gps, vedi [Elenco  stazioni](#elenco-stazioni)
+Aggiornamento (18/11/2017): ho aggiunti nei file della repo un dump delle stazioni completo di coordinate gps, vedi [Elenco  stazioni](#elenco-stazioni)
 
 ## Ricerca soluzioni di viaggio
 L'url per cercare soluzioni di viaggio è:
