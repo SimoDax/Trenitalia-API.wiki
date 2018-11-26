@@ -116,9 +116,10 @@ Restituisce gli stessi dati di [/details](#dettagli-soluzione), omettendo stopli
 
 Restituisce le opzioni d'acquisto standard della soluzione. Per l'elenco completo delle opzioni usare [/customizedoffers](#dettaglio-prezzi---customized)
 
-**GET:** https://www.lefrecce.it/msite/api/solutions/[IDSOLUTION]/standardoffers
+**GET:** https://www.lefrecce.it/msite/api/solutions/[IDSOLUTION]/standardoffers[?codeFiltered=true]
 
     [IDSOLUTION]: L'ID soluzione restituito dalla ricerca soluzioni
+    ?codeFiltered=true: se aggiunto all'url, e se avete avviato la ricerca soluzioni specificando il codice cartafreccia, toglie tutte le offerte che sa già non essere  usufruibili con quella specifica cartafreccia
 
 ### Risposta
 
