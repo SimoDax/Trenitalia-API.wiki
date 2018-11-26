@@ -21,7 +21,7 @@ I formati dei parametri sono i seguenti:
     [DIRECTION]: Può valere solo 'A' se [AR] è 'A', altrimenti vale 'A' oppure 'R' a seconda se si stanno cercando le soluzioni di andata o di ritorno in un viaggio a/r
     [FRECCE]/[REGIONALI]: Booleani, 'true' per cercare solo soluzioni con alta velocità / treni regionali, 'false' altrimenti. Settarli entrambe a true non ha effetto. (Sì, ci ho provato :P)
     [DATARITORNO]/[ORARITORNO]: Questi campi sono omessi se [AR] è 'A', altrimenti sono il duale di [DATA] e [ORA] per il viaggio di ritorno
-    [CODICE_CARTAFRECCIA]: Campo opzionale. Se fornito verranno mostrati i prezzi al netto di eventuali promozioni attive per quella specifica cartafreccia. Il codice deve essere valido.
+    [CODICE_CARTAFRECCIA]: Campo opzionale. Se fornito verranno mostrati i prezzi al netto di eventuali promozioni attive per quella specifica cartafreccia. Il codice deve essere valido. Se il parametro viene specificato, va aggiunto in coda all'url '&positions=0', altrimenti restituisce un errore
 
 Query d'esempio: https://www.lefrecce.it/msite/api/solutions?origin=MILANO%20CENTRALE&destination=ROMA%20TERMINI&arflag=A&adate=28/05/2017&atime=17&adultno=1&childno=0&direction=A&frecce=false&onlyRegional=false
 
@@ -327,4 +327,3 @@ Se lavorate con librerie http a basso livello (tipo quelle per il C++) il nome d
 Ho aggiunto nei file della repo un dump delle stazioni compatibile con il sistema lefrecce completo di coordinate gps. Non posso grarantirne la completezza, in quanto l'ho ricavato prendendo un dump delle coordinate da Viaggiatreno, che però ha molti nomi delle stazioni leggermente diversi da quelli che usa lefrecce.it (e quindi incompatibili), quindi ho dovuto fare un merge tra l'elenco stazioni di quest'ultimo (che già avevo) e quello di Viaggiatreno. Essendo 4000 stazioni la "conversione" dei nomi l'ha fatta uno script Python con un po' di fuzzy logic per matchare le stringhe simili, se invece non trovava stazioni compatibli le toglieva dall'elenco, tant'è che il file con le coordinate ha un migliaio di stazioni in meno.
 
 L'elenco ufficiale senza coordinate è comunque scaricabile qui: http://www.trenitalia.com/cms-file/common/js/themes/trenitalia_2014/001/list_json.js
-
