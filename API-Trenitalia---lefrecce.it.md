@@ -8,7 +8,7 @@ Aggiornamento (18/11/2017): ho aggiunti nei file della repo un dump delle stazio
 ## Ricerca soluzioni di viaggio
 L'url per cercare soluzioni di viaggio è:
 
-**GET:** https://www.lefrecce.it/msite/api/solutions?origin=[STAZIONEPARTENZA]&destination=[STAZIONEARRIVO]&arflag=[AR]&adate=[DATA]&atime=[ORA]&adultno=[ADULTI]&childno=[BAMBINI]&direction=[DIREZIONE]&frecce=[FRECCE]&onlyRegional=[REGIONALI]&rdate=[DATARITORNO]&rtime=[ORARITORNO]&codeList=[CODICE_CARTAFRECCIA]
+**GET:** https://www.lefrecce.it/msite/api/solutions?origin=[STAZIONEPARTENZA]&destination=[STAZIONEARRIVO]&arflag=[AR]&adate=[DATA]&atime=[ORA]&offset=[OFFSET]&adultno=[ADULTI]&childno=[BAMBINI]&direction=[DIREZIONE]&frecce=[FRECCE]&onlyRegional=[REGIONALI]&rdate=[DATARITORNO]&rtime=[ORARITORNO]&codeList=[CODICE_CARTAFRECCIA]
 
 I formati dei parametri sono i seguenti:
 
@@ -17,6 +17,7 @@ I formati dei parametri sono i seguenti:
     [AR]: Può valere 'A' oppure 'R', la prima se si stanno cerando viaggi di sola andata, la seconda per viaggi a/r
     [DATA]: Data in formato dd/mm/yyyy
     [ORA]: L'ora di partenza in formato hh
+    [OFFSET]: Se specificato, ritorna le soluzioni a partire dalla n-esima trovata fino alla n+5-esima. Essenziale per espandere la finestra di ricerca oltre le prime 5 soluzioni ritornate di default, che potrebbero non coprire tutte quelle esistenti nell'ora selezionata
     [ADULTI]/[BAMBINI]: Rispettivamente il numero di adulti o bambini per cui cercare il viaggio
     [DIRECTION]: Può valere solo 'A' se [AR] è 'A', altrimenti vale 'A' oppure 'R' a seconda se si stanno cercando le soluzioni di andata o di ritorno in un viaggio a/r
     [FRECCE]/[REGIONALI]: Booleani, 'true' per cercare solo soluzioni con alta velocità / treni regionali, 'false' altrimenti. Settarli entrambe a true non ha effetto. (Sì, ci ho provato :P)
