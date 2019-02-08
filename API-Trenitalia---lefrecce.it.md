@@ -26,7 +26,7 @@ I formati dei parametri sono i seguenti:
     [DATARITORNO]/[ORARITORNO]: Questi campi sono omessi se [AR] è 'A', altrimenti sono il duale di [DATA] e [ORA] per il viaggio di ritorno
     [CODICE_CARTAFRECCIA]: Campo opzionale. Se fornito verranno mostrati i prezzi al netto di eventuali promozioni attive per quella specifica cartafreccia. Il codice deve essere valido. Se il parametro viene specificato, va aggiunto in coda all'url '&positions=0', altrimenti restituisce un errore
 
-Query d'esempio: https://www.lefrecce.it/msite/api/solutions?origin=MILANO%20CENTRALE&destination=ROMA%20TERMINI&arflag=A&adate=28/05/2017&atime=17&adultno=1&childno=0&direction=A&frecce=false&onlyRegional=false
+Query d'esempio: https://www.lefrecce.it/msite/api/solutions?origin=MILANO%20CENTRALE&destination=ROMA%20TERMINI&arflag=A&adate=28/05/2019&atime=17&adultno=1&childno=0&direction=A&frecce=false&onlyRegional=false
 
 ### Risposta
 
