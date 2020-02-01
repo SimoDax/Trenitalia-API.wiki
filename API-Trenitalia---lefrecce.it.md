@@ -7,6 +7,8 @@ Ho deciso di redarre questa wiki perchè, nonostante l'immensità di app non uff
 
 Aggiornamento (18/11/2017): ho aggiunti nei file della repo un dump delle stazioni completo di coordinate gps, vedi [Elenco  stazioni](#elenco-stazioni)
 
+Se ti interessa Italo, [qui](https://github.com/SimoDax/Italo-API/wiki/API-Italo) c'è una wiki equivalente
+
 ## Ricerca soluzioni di viaggio
 L'url per cercare soluzioni di viaggio è:
 
