@@ -74,7 +74,7 @@ Array di max. 5 oggetti con i seguenti campi:
 ## Dettagli soluzione
 
 Con questa chiamata si ottengono i dettagli su treni che compongono una soluzione.
-**ATTENZIONE:** Funziona solo se la richiesta viene effetuata da un client che abbia già aperto una sessione con il sito, ad esempio facendo una ricerca soluzioni. Non può pertanto essere usata come prima richiesta verso il server.
+**ATTENZIONE:** Funziona solo se la richiesta viene effetuata da un client che abbia già aperto una sessione con il sito, ad esempio facendo una ricerca soluzioni. Non può pertanto essere usata come prima richiesta verso il server. A questo proposito, assicurarsi che i cookie siano abilitati e condivisi tra le richieste, in modo che quelli che settati vengano poi inviati al server nelle successive
 
 **GET:** https://www.lefrecce.it/msite/api/solutions/[IDSOLUTION]/details
 
@@ -110,7 +110,7 @@ Array di oggetti - tanti quanti i treni della soluzione - con i seguenti campi:
 ## Dettagli soluzione #2
 
 Restituisce gli stessi dati di [/details](#dettagli-soluzione), omettendo stoplist e servicelist dalla risposta. Utile per risparmiare traffico dati se tali oggetti sono inutili.
-**ATTENZIONE:** Funziona solo se la richiesta viene effetuata da un client che abbia già aperto una sessione con il sito, ad esempio facendo una ricerca soluzioni. Non può pertanto essere usata come prima richiesta verso il server.
+**ATTENZIONE:** Funziona solo se la richiesta viene effetuata da un client che abbia già aperto una sessione con il sito, ad esempio facendo una ricerca soluzioni. Non può pertanto essere usata come prima richiesta verso il server. A questo proposito, assicurarsi che i cookie siano abilitati e condivisi tra le richieste, in modo che quelli che settati vengano poi inviati al server nelle successive
 
 **GET:** https://www.lefrecce.it/msite/api/solutions/[IDSOLUTION]/info
 
