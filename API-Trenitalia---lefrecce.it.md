@@ -186,14 +186,12 @@ Richiesta per loggarsi nel sito. Le richieste successive a questa verranno effet
 
 **POST:** https://www.lefrecce.it/msite/api/users/login
 
+**Content-Type:** `application/x-www-form-urlencoded`
+
 **POST data:**
 
-    Content-Type: application/x-www-form-urlencoded
-    parameters:
-    (
         j_username: [USERNAME]
         j_password: [PASSWORD]
-    )
 
 ### Risposta
 
