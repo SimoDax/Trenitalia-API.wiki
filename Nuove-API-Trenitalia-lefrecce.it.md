@@ -20,7 +20,7 @@ Il corpo della richiesta post è il seguente oggetto JSON:
 	"departureLocationId": (intero) Il codice della stazione di partenza, come restituito dall'autocompletamento stazione (vedi sotto)
 	"arrivalLocationId": (intero) Il codice della stazione di arrivo,
 	"departureTime": (stringa) La data/ora di partenza in formato ISO date,
-		"returnDepartureTime": (stringa, opzionale) Se specificato, ritorna soluzioni A/R con la data/ora di ritorno indicata, in formato ISO date,
+	"returnDepartureTime": (stringa, opzionale) Se specificato, ritorna soluzioni A/R con la data/ora di ritorno indicata, in formato ISO date,
 	"adults": (intero) Il numero di adulti per cui cercare il viaggio,
 	"children": (intero) Il numero di bambini per cui cercare il viaggio,
 	"criteria": {
@@ -37,7 +37,27 @@ Il corpo della richiesta post è il seguente oggetto JSON:
 }
 ```
 
-Query d'esempio:  **TODO**
+```
+Query d'esempio:
+{
+	"departureLocationId": 830001700,
+	"arrivalLocationId": 830008409,
+	"departureTime": "2022-12-07T15:00:00.000+02:00",
+	"adults": 1,
+	"children": 0,
+	"criteria": {
+		"frecceOnly": false,
+		"regionalOnly": false,
+		"noChanges": false,
+		"order": "DEPARTURE_DATE",
+	  "limit": 10,
+		"offset": 0
+	},
+	"advancedSearchRequest": {
+		"bestFare": true
+	}
+}
+```
 
 ### Risposta
 
