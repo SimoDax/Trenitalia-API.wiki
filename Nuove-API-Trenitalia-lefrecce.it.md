@@ -131,6 +131,6 @@ centroidId: (intero) Entra in gioco se una città ha più stazioni, vedi sotto
 ```
 
 **Attenzione:** Se una città ha più stazioni, si può scegliere di non specificare la stazione di partenza ma la città stessa. Ad esempio, una ricerca per "Milano" con questa query ritorna una stazione fittizia con `"name" : "Milano (Tutte Le Stazioni)"` e poi le varie stazioni in città. Cercando soluzioni con l'id di `Milano (Tutte Le Stazioni)` si otteranno soluzioni che partono da centrale, porta garibaldi, rogoredo, cadorna ecc. 
-Il campo `centroidId` contiene l'id della stazione fittizia della città. Vale `null` se la città ha un'unica stazione.
+Il campo `centroidId` contiene sempre l'id della stazione fittizia della città. Vale `null` se la città ha un'unica stazione.
 
 <br/><br/>
