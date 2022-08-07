@@ -1,5 +1,5 @@
 Pagina work in progress per documentare le nuove API lefrecce.it, quelle vecchie (o legacy ;) ) sono state dismesse quando Trenitalia ha unificato il sito mobile con quello desktop. Tutte le risposte dell'api sono in formato json, i campi di cui non sono riuscito a capire l'utilizzo sono stati omessi.
-In tutte le richieste è necessario settare l'Header HTTP `Content-Type: application/json`, se il client utilizzato non lo setta in maniera automatica.
+In tutte le richieste POST è necessario settare l'Header HTTP `Content-Type: application/json`, se il client utilizzato non lo setta in maniera automatica.
 
 Ho deciso di redarre questa wiki perchè, nonostante l'immensità di app non ufficiali sui treni italiani là fuori, quando [ho dovuto svilupparne una io](https://github.com/SimoDax/RapidoTreno) su internet non c'era uno straccio di indizio su dove partire. Spero così che se qualcuno si troverà in futuro nella mia stessa situazione non rifarà inutilmente lavoro che è stato già fatto da altri e parta direttamente dal contenuto di questa pagina. Se utilizzi i dati contenuti in questa pagina per sviluppare software per favore includi il link alla repo nei riconoscimenti, in modo che tutti quelli interessati possano usufruire di queste informazioni (e se ti va scrivimi una riga a s(punto)dassi(punto)pub(at)gmail(punto)com, oppure <a href="https://saythanks.io/to/s.dassi.pub%40gmail.com" target="_blank">
       Say Thanks!
@@ -107,5 +107,30 @@ solutions: array di oggetti, uno per ogni soluzione trovata
 ]
 ```
 
+
+<br/><br/>
+
+## Ricerca stazione
+
+Questa query restituisce le stazioni il cui nome contiene la stringa passata come parametro
+
+**GET:** https://www.lefrecce.it/Channels.Website.BFF.WEB/website/locations/search?name=[NAME]&limit=[LIMIT]
+
+	[NAME]: stringa con i caratteri della stazione
+	[LIMIT]: numero massimo di stazioni da ritornare. Di default è 10, se omesso ritorna TUTTE quelle che corrispondono alla ricerca
+
+### Risposta
+
+Array di max. `[LIMIT]` oggetti con i seguenti campi:
+
+```
+name: (stringa) Il nome completo della stazione,
+id: (intero) L'id stazione, è quello che va usato per lanciare la query sovrastante
+displayName: (stringa) Uguale a "name" (?),
+centroidId: (intero) Entra in gioco se una città ha più stazioni, vedi sotto
+```
+
+**Attenzione:** Se una città ha più stazioni, si può scegliere di non specificare la stazione di partenza ma la città stessa. Ad esempio, una ricerca per "Milano" con questa query ritorna una stazione fittizia con `"name" : "Milano (Tutte Le Stazioni)"` e poi le varie stazioni in città. Cercando soluzioni con l'id di `Milano (Tutte Le Stazioni)` si otteranno soluzioni che partono da centrale, porta garibaldi, rogoredo, cadorna ecc. 
+Il campo `centroidId` contiene l'id della stazione fittizia della città. Vale `null` se la città ha un'unica stazione.
 
 <br/><br/>
