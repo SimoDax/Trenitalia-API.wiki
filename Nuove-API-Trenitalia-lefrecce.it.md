@@ -37,8 +37,8 @@ Il corpo della richiesta post è il seguente oggetto JSON:
 }
 ```
 
-```
 Query d'esempio:
+```
 {
 	"departureLocationId": 830001700,
 	"arrivalLocationId": 830008409,
@@ -50,11 +50,11 @@ Query d'esempio:
 		"regionalOnly": false,
 		"noChanges": false,
 		"order": "DEPARTURE_DATE",
-	  "limit": 10,
+	        "limit": 10,
 		"offset": 0
 	},
 	"advancedSearchRequest": {
-		"bestFare": true
+		"bestFare": false
 	}
 }
 ```
