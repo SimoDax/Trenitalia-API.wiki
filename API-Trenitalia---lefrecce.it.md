@@ -1,5 +1,5 @@
 
-**Attenzione: ** Queste Api non sono più attive, di recente il sito mobile Trenitalia è stato unificato con quello Desktop causando una modifica strutturale anche al backend. Una guida work in progress alle nuove Api è disponibile in questa wiki alla pagina https://github.com/SimoDax/Trenitalia-API/wiki/Nuove-API-Trenitalia-lefrecce.it
+**Attenzione:** Queste Api non sono più attive, di recente il sito mobile Trenitalia è stato unificato con quello Desktop causando una modifica strutturale anche al backend. Una guida work in progress alle nuove Api è disponibile in questa wiki alla pagina https://github.com/SimoDax/Trenitalia-API/wiki/Nuove-API-Trenitalia-lefrecce.it
 
 Qualche dato, frutto di studi personali, sulle api usate dal sito mobile di Trenitalia per cercare i viaggi. Tutte le risposte dell'api sono in formato json, i campi di cui non sono riuscito a capire l'utilizzo sono stati omessi.
 
