@@ -15,7 +15,7 @@ L'url per cercare soluzioni di viaggio è:
 
 Il corpo della richiesta post è il seguente oggetto JSON:
 
-```json
+```
 {
 	"departureLocationId": (intero) Il codice della stazione di partenza, come restituito dall'autocompletamento stazione (vedi sotto)
 	"arrivalLocationId": (intero) Il codice della stazione di arrivo,
@@ -43,7 +43,7 @@ Query d'esempio:  **TODO**
 
 Oggetto con i seguenti campi:
 
-```json
+```
 searchId: id univoco ricerca (da passare ad altre chiamate)
 cartId: id univoco carrello (da passare ad altre chiamate)
 solutions: array di oggetti, uno per ogni soluzione trovata
