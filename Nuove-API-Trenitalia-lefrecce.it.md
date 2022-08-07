@@ -1,0 +1,91 @@
+Pagina work in progress per documentare le nuove API lefrecce.it, quelle vecchie (o legacy ;) ) sono state dismesse quando Trenitalia ha unificato il sito mobile con quello desktop. Tutte le risposte dell'api sono in formato json, i campi di cui non sono riuscito a capire l'utilizzo sono stati omessi.
+In tutte le richieste è necessario settare l'Header HTTP `Content-Type: application/json`, se il client utilizzato non lo setta in maniera automatica.
+
+Ho deciso di redarre questa wiki perchè, nonostante l'immensità di app non ufficiali sui treni italiani là fuori, quando [ho dovuto svilupparne una io](https://github.com/SimoDax/RapidoTreno) su internet non c'era uno straccio di indizio su dove partire. Spero così che se qualcuno si troverà in futuro nella mia stessa situazione non rifarà inutilmente lavoro che è stato già fatto da altri e parta direttamente dal contenuto di questa pagina. Se utilizzi i dati contenuti in questa pagina per sviluppare software per favore includi il link alla repo nei riconoscimenti, in modo che tutti quelli interessati possano usufruire di queste informazioni (e se ti va scrivimi una riga a s(punto)dassi(punto)pub(at)gmail(punto)com, oppure <a href="https://saythanks.io/to/s.dassi.pub%40gmail.com" target="_blank">
+      Say Thanks!
+  </a>, così almeno saprò che non è stato lavoro inutile).
+
+
+Se ti interessa Italo, [qui](https://github.com/SimoDax/Italo-API/wiki/API-Italo) c'è una wiki equivalente
+
+## Ricerca soluzioni di viaggio
+L'url per cercare soluzioni di viaggio è:
+
+**POST:** https://www.lefrecce.it/Channels.Website.BFF.WEB/website/ticket/solutions
+
+Il corpo della richiesta post è il seguente oggetto JSON:
+
+```json
+{
+	"departureLocationId": (intero) Il codice della stazione di partenza, come restituito dall'autocompletamento stazione (vedi sotto)
+	"arrivalLocationId": (intero) Il codice della stazione di arrivo,
+	"departureTime": (stringa) La data/ora di partenza in formato ISO date,
+		"returnDepartureTime": (stringa, opzionale) Se specificato, ritorna soluzioni A/R con la data/ora di ritorno indicata, in formato ISO date,
+	"adults": (intero) Il numero di adulti per cui cercare il viaggio,
+	"children": (intero) Il numero di bambini per cui cercare il viaggio,
+	"criteria": {
+		"frecceOnly": (booleano) Se cercare solo soluzioni Alta Velocità,
+		"regionalOnly": (booleano) Se cercare solo soluzioni con regionali,
+		"noChanges": (booleano) Se cercare solo soluzioni in cui non sono previsti cambi,
+		"order": (stringa) Il criterio con cui ordinare l'array di soluzioni di risposta. Può valere "DEPARTURE_DATE", "ARRIVAL_DATE", "FASTEST", "CHEAPEST",
+		"limit": (intero) Massimo numero di soluzioni da ritornare. Di default è 10,
+		"offset": (intero, opzionale) Se specificato, ritorna le soluzioni a partire dalla n-esima trovata fino alla n+limit-esima. In pratica sposta in avanti di n soluzioni dopo la departure date la finestra di ricerca
+	},
+	"advancedSearchRequest": {
+		"bestFare": (booleano) A quanto ho capito, se true nasconde le soluzioni più costose e ritorna solo le più convenienti. La logica di filtraggio è un po' opaca', consiglio di lasciarlo a false.
+	}
+}
+```
+
+Query d'esempio:  **TODO**
+
+### Risposta
+
+Oggetto con i seguenti campi:
+
+```json
+searchId: id univoco ricerca (da passare ad altre chiamate)
+cartId: id univoco carrello (da passare ad altre chiamate)
+solutions: array di oggetti, uno per ogni soluzione trovata
+[
+	solution: oggetto che descrive la soluzione
+	(
+		id: (stringa) Identificatore univoco della soluzione di viaggio
+		origin: (stringa) Nome della stazione di partenza
+		destination: (stringa) Nome della stazione di arrivo
+		departureTime: (stringa) Ora di partenza alla stazione di origine, formato ISO date
+		arrivalTime: (stringa) Ora di arrivo alla stazione di destinazione, formato ISO date
+		duration: (stringa) durata del viaggio in formato human-readable
+		status: (stringa) vale "SALEABLE" se il biglietto è acquistabile, "INHIBITED" se sono finiti i posti, "NOT_SALEABLE" se non è acquistabile per altri motivi (e.g. la partenza è imminente e non è più possibile comprare il biglietto)
+		price: oggetto che descrive il prezzo della soluzione (è il prezzo più basso tra tutte le classi di servizio disponibili per la soluzione)
+		(
+			currency: (stringa) La valuta in cui è espresso il prezzo, "€" per Euro
+			amount: (float) Prezzo della soluzione
+		)
+		nodes: array di oggetti, uno per ogni treno nella soluzione
+		[
+			origin: (stringa) Stazione di partenza del singolo treno
+			destination: (stringa) Stazione di arrivo del singolo treno
+			departureTime: (stringa) Data/ora di partenza dalla stazione di cambio/destinazione singolo treno, formato ISO date
+			arrivalTime: (stringa) Data/ora di arrivo alla stazione di cambio/destinazione del singolo treno, formato ISO date
+			train: oggetto che descrive il treno che copre il segmento di soluzione
+			(
+				trainCategory: (stringa) categoria del treno (e.g. Frecciarossa, Frecciargento, Regionale..)
+				name: (stringa) Codice numerico del treno
+				acronym: (stringa) Tipologia del treno abbreviata (ex: FR per FRECCIAROSSA)
+			)
+		]
+		trains: array di oggetti, uno per ogni treno nella soluzione. E' la copia di tutti gli oggetti nodes[i].train, esposta a livello più alto nella gerarchia JSON. Il formato è quindi identico a train (vedi sopra)
+	)
+	messages: array oggetti che contengono avvertimenti per l'utente riguardo la soluzione. Per esempio, se il biglietto non è acquistabile, contiene il motivo di tale restrizione.
+	(
+		message: (stringa) Messaggio di avvertimento
+		status: (stringa) "Gravità" del messaggio, "INFO" o "WARNING"
+	)
+
+	
+]
+```
+
+
+<br/><br/>
