@@ -102,6 +102,7 @@ solutions: array di oggetti, uno per ogni soluzione trovata
 		message: (stringa) Messaggio di avvertimento
 		status: (stringa) "Gravità" del messaggio, "INFO" o "WARNING"
 	)
+        grids: oggetto che contiene il dettaglio dei prezzi (vedi sezione apposita in questa pagina)
 
 	
 ]
