@@ -134,3 +134,34 @@ centroidId: (intero) Entra in gioco se una città ha più stazioni, vedi sotto
 Il campo `centroidId` contiene sempre l'id della stazione fittizia della città. Vale `null` se la città ha un'unica stazione.
 
 <br/><br/>
+
+## Dettaglio prezzi
+
+Il dettaglio dei prezzi viene ritornato nella chiamata /solutions, ma essendo un argomento abbastanza esteso viene affrontato in questa sezione.
+
+Ogni oggetto nell'array `solutions` contiene il campo `grids`, che a sua volta contiene proprio l'elenco dei biglietti acquistabili per la soluzione. Il concetto di grid deriva dal fatto che nella grafica del sito viene presentata una griglia di opzioni di acquisto disponibili, ad ogni riga corrisponde una classe di servizio a bordo treno mentre ad ogni colonna corrisponde un'offerta (standard, economy, young, senior..). In particolare,  `grids` è un array in cui ogni oggetto corrisponde a una tratta (treno) nella soluzione. Ogni oggetto è così composto:
+
+```
+selectedOfferId: (intero) codice dell'offerta selezionata di default
+selectedServiceId: (intero) codice della classe di servizio selezionata di default (di solito è la più conveniente tra le disponibili rimaste acquistabili)
+services: array di oggetti, uno per classe di servizio
+(
+	id: (intero) codice del servizio
+	name: (stringa) nome del servizio
+	description: (stringa) descrizione testuale del servizio
+	minPrice: oggetto contenente il prezzo più basso tra le varie offerte per la classe di servizio
+	bestOfferId: (intero) codice dell'offerta più conveniente tra quelle nell'array offers
+	offers: array di offerte per la classe di servizio
+	[
+		offerId: (intero) codice dell'offerta
+		name: (stringa) nome dell'offerta
+		description: (stringa) descrizione testuale dell'offerta
+		serviceId: (intero) codice della classe di servizio (ovvero il campo id dell'oggetto padre)
+		serviceName: (stringa) nome della classe di servizio (ovvero il campo name dell'oggetto padre)
+		price: oggetto contente il prezzo dell'offerta. Vale null se non acquistabile
+		availableAmount: (intero) numero di biglietti rimasti acquistabili
+		status: (stringa) "SALEABLE" se il biglietto è acquistabile, "SOLD_OUT" se i posti sono finiti
+		canRefund: (booleano) true se il biglietto è rimborsabile
+	]
+)
+```
