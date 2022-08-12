@@ -160,7 +160,7 @@ services: array di oggetti, uno per classe di servizio
 		serviceId: (intero) codice della classe di servizio (ovvero il campo id dell'oggetto padre)
 		serviceName: (stringa) nome della classe di servizio (ovvero il campo name dell'oggetto padre)
 		price: oggetto contente il prezzo dell'offerta. Vale null se non acquistabile
-		availableAmount: (intero) numero di biglietti rimasti acquistabili
+		availableAmount: (intero) numero di biglietti rimasti acquistabili. Se i posti sul treno non sono numerati, vale 2^15 -1
 		status: (stringa) "SALEABLE" se il biglietto è acquistabile, "SOLD_OUT" se i posti sono finiti
 		canRefund: (booleano) true se il biglietto è rimborsabile
 	]
