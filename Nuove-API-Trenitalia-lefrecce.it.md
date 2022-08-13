@@ -140,7 +140,7 @@ Il campo `centroidId` contiene sempre l'id della stazione fittizia della città.
 
 Il dettaglio dei prezzi viene ritornato nella chiamata [/solutions](#ricerca-soluzioni-di-viaggio), ma essendo un argomento abbastanza esteso viene affrontato in questa sezione.
 
-Ogni oggetto nell'array `solutions` contiene il campo `grids`, che a sua volta contiene proprio l'elenco dei biglietti acquistabili per la soluzione. Il concetto di grid deriva dal fatto che nella grafica del sito viene presentata una griglia di opzioni di acquisto disponibili, ad ogni riga corrisponde una classe di servizio a bordo treno mentre ad ogni colonna corrisponde un'offerta (standard, economy, young, senior..). In particolare,  `grids` è un array in cui ogni oggetto corrisponde a una tratta (treno) nella soluzione. Ogni oggetto è così composto:
+Ogni oggetto nell'array `solutions` contiene il campo `grids`, che a sua volta contiene proprio l'elenco dei biglietti acquistabili per la soluzione. Il concetto di grid deriva dal fatto che nella grafica del sito viene presentata una griglia di opzioni di acquisto disponibili, ad ogni colonna corrisponde una classe di servizio a bordo treno mentre ad ogni riga corrisponde un'offerta (standard, economy, young, senior..). In particolare,  `grids` è un array in cui ogni oggetto corrisponde a una tratta (treno) nella soluzione. Ogni oggetto è così composto:
 
 ```
 selectedOfferId: (intero) codice dell'offerta selezionata di default
