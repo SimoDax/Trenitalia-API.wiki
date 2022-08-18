@@ -117,9 +117,9 @@ Questa query restituisce le stazioni il cui nome contiene la stringa passata com
 
 **GET:** https://www.lefrecce.it/Channels.Website.BFF.WEB/website/locations/search?name=[NAME]&limit=[LIMIT]
 
-	[NAME]: stringa con i caratteri della stazione
+	[NAME]: stringa con i caratteri della stazione, impostando nella chiamata i caratteri \\ verranno estrapolate tutte le stazioni
 	[LIMIT]: numero massimo di stazioni da ritornare. Di default è 10, se omesso ritorna TUTTE quelle che corrispondono alla ricerca
-
+*Impostando come [NAME] i caratteri \\\ e come [LIMIT] un numero molto alto come 100000 verranno estrapolate tutte le stazioni
 ### Risposta
 
 Array di max. `[LIMIT]` oggetti con i seguenti campi:
